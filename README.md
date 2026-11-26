@@ -79,17 +79,17 @@ Imagine cu schea bloc
     **Dimensiuni tipice și rezoluție spațială:** Dimensiunea mediană a unui volum este de 110 × 512 × 512 voxeli (110 felii axiale cu rezoluție în plan de 512 × 512), având o spațiere spațială mediană de 1.60 mm × 0.69 mm × 0.69 mm      
     **Împărțirea datelor:** Validare încrucișată pe 5 fold-uri, unde în fold_0 sunt utilizate 16 volume pentru antrenare (80%) și 4 volume pentru validare (20%), alături de un director dedicat cazurilor noi de inferență/testare.      
 
-**FLARE22(Extins Multi-Organ):**      
+**FLARE22 (Extins Multi-Organ):**      
     **Număr total de scanări:** 50 volume CT abdominale adnotate în setul de dezvoltare (.nii.gz), plus scanări dedicate evaluării/testării (FLARETs).      
     **Dimensiuni tipice și rezoluție spațială:** Volume CT 3D cu rezoluție în plan de 512 × 512 și număr variabil de felii axiale (~100–200), cu spațiere anizotropă resamplată automat de pipeline-ul nnU-Net la spațierea mediană a setului.      
     **Împărțirea datelor:**Validare încrucișată pe 5 fold-uri (40 volume pentru antrenare și 10 volume pentru validare per fold, raport 80% / 20%) și set separat de testare.      
 
 
 ### Clasele de segmentare
-**Dataset002_CHAOS (segmentare binară ficat):**
-    0 = background (Fundal / țesuturi neetichetate)
-    1 = liver (Ficat)
-**Pentru FLARE22 (segmentare multi-organ, 13 structuri anatomice):**
+**Dataset002_CHAOS (segmentare binară ficat):**      
+    0 = background (Fundal / țesuturi neetichetate)       
+    1 = liver (Ficat)       
+**Pentru FLARE22 (segmentare multi-organ, 13 structuri anatomice):**      
     0 = background (Fundal / țesuturi neetichetate)      
     1 = liver (Ficat)      
     2 = right_kidney (Rinichi drept)      
@@ -126,7 +126,36 @@ source venv/bin/activate
 ### 3. Instalarea dependențelor proiectului     
 ``` pip install -r requirements.txt ```
 
-###. 4. Setarea variabilelor de mediu pentru nnU-Net & trainer personalizat
+### 4. Crearea structurii de fișiere necesare proiectului
+```
+# Windows
+@echo off
+mkdir nnunet_data\nnUNet_raw 2>nul
+mkdir nnunet_data\nnUNet_preprocessed 2>nul
+mkdir nnunet_data\nnUNet_results 2>nul
+mkdir custom_trainers 2>nul
+mkdir inference 2>nul
+mkdir inference\chaos_input 2>nul
+mkdir inference\chaos_output 2>nul
+mkdir inference\flare_input 2>nul
+mkdir inference\flare_output 2>nul
+```
+
+```
+# Linux/macOS
+mkdir -p nnunet_data/nnUNet_raw \
+         nnunet_data/nnUNet_preprocessed \
+         nnunet_data/nnUNet_results \
+         custom_trainers \
+         inference/chaos_input \
+         inference/chaos_output \
+         inference/flare_input \
+         inference/flare_output
+```
+
+
+
+### 5. Setarea variabilelor de mediu pentru nnU-Net & trainer personalizat
 ```
 # Windows
 $env:nnUNet_raw="path\nnunet_data\nnUNet_raw"
@@ -141,7 +170,7 @@ export nnUNet_results="path/nnunet_data/nnUNet_results"
 export nnUNet_extTrainer="path/Proiect_Segmentare_Organe/custom_trainers"
 ```
 
-### 5. Descarcarea 3D Slicer și vizualizare rezultate
+### 6. Descarcarea 3D Slicer și vizualizare rezultate
 1. Descarcati programul **3D Slicer** de pe https://slicer.org
 2. Drag & Drop volum CT 3D de intrare (ex: FLARE_pacient1_0000.nii.gz) în aplicație
 3. Drag & Drop masca generată prin inferență (ex: FLARE_pacient1.nii.gz) peste imagine folosind opțiunea **Segmentation** pentru a suprapune masca peste organe
