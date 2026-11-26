@@ -75,7 +75,7 @@ Imagine cu schea bloc
 
 ### Caracteristicile volumelor
 **Dataset002_CHAOS (Baseline):**      
-    **Numar total de scanari:**20 volume CT abdominale adnotate, stocate în format NIfTI comprimat (.nii.gz).      
+    **Numar total de scanari:** 20 volume CT abdominale adnotate, stocate în format NIfTI comprimat (.nii.gz).      
     **Dimensiuni tipice și rezoluție spațială:** Dimensiunea mediană a unui volum este de 110 × 512 × 512 voxeli (110 felii axiale cu rezoluție în plan de 512 × 512), având o spațiere spațială mediană de 1.60 mm × 0.69 mm × 0.69 mm      
     **Împărțirea datelor:** Validare încrucișată pe 5 fold-uri, unde în fold_0 sunt utilizate 16 volume pentru antrenare (80%) și 4 volume pentru validare (20%), alături de un director dedicat cazurilor noi de inferență/testare.      
 
