@@ -63,7 +63,49 @@ Imagine cu schea bloc
     - La final, volumul segmentat este convertit invers, din spațiul izotropic de lucru inapoi in rezolutia si geometria fizica originala a pacientului.    
 
 
+# III. Overview
+**Scopul proiectului**: Usurarea segmentarii organelor abdominale precum CT 3D. Deoarece segmentarea manuala este un proces de durata, vulnerabil la variabilitate subiectiva intre medici si dificil de scalat in fluxul clinic zilnic, modelul propus urmareste automatizarea acestui procces prin utilizarea arhitecturii nnU-Net (No-New-Net).
+**Obiectiv**: Dezvoltarea unei rețele neuronale robuste, capabile să identifice și să segmenteze automat principalele organe abdominale, precum ficatul, rinichii și splina. Sistemul urmărește să funcționeze pe mai multe tipuri de imagistică medicală, atât CT, cât și RMN, atingând o performanță de cel puțin 80% scor Dice.
 
+
+# IV. Dataset
+**Sursa de date principal (baseline)**: **CHAOS**, utilizat pentru segmentarea binara a ficatului din volumele CT abdominale (regasit in folderul: "Dataset002_CHAOS"). 
+**Setuk de date extins(multi-organ)**: **FLARE22**, utilizat pentru scalarea sistemului la segmentarea simultana a 13 organe abdominale din scanari CT (FLAREs_*). Baza de date provine din MICCAI FLARE 2022 si este pusa la dispozitie pentru cercetare stiintifica, incluzand adnotari de medici radiologi. 
+
+
+### Caracteristicile volumelor
+**Dataset002_CHAOS (Baseline):**
+    **Numar total de scanari:**20 volume CT abdominale adnotate, stocate în format NIfTI comprimat (.nii.gz).
+    **Dimensiuni tipice și rezoluție spațială:** Dimensiunea mediană a unui volum este de 110 × 512 × 512 voxeli (110 felii axiale cu rezoluție în plan de 512 × 512), având o spațiere spațială mediană de 1.60 mm × 0.69 mm × 0.69 mm
+    **Împărțirea datelor:** Validare încrucișată pe 5 fold-uri, unde în fold_0 sunt utilizate 16 volume pentru antrenare (80%) și 4 volume pentru validare (20%), alături de un director dedicat cazurilor noi de inferență/testare.
+
+**FLARE22(Extins Multi-Organ):**
+    **Număr total de scanări:** 50 volume CT abdominale adnotate în setul de dezvoltare (.nii.gz), plus scanări dedicate evaluării/testării (FLARETs).
+    **Dimensiuni tipice și rezoluție spațială:** Volume CT 3D cu rezoluție în plan de 512 × 512 și număr variabil de felii axiale (~100–200), cu spațiere anizotropă resamplată automat de pipeline-ul nnU-Net la spațierea mediană a setului.
+    **Împărțirea datelor:**Validare încrucișată pe 5 fold-uri (40 volume pentru antrenare și 10 volume pentru validare per fold, raport 80% / 20%) și set separat de testare.
+
+
+### Clasele de segmentare
+**Dataset002_CHAOS (segmentare binară ficat):**
+    0 = background (Fundal / țesuturi neetichetate)
+    1 = liver (Ficat)
+**Pentru FLARE22 (segmentare multi-organ, 13 structuri anatomice):**
+    0 = background (Fundal / țesuturi neetichetate)
+    1 = liver (Ficat)
+    2 = right_kidney (Rinichi drept)
+    3 = spleen (Splină)
+    4 = pancreas (Pancreas)
+    5 = aorta (Aortă)
+    6 = inferior_vena_cava (Venă cavă inferioară)
+    7 = right_adrenal_gland (Glandă suprarenală dreaptă)
+    8 = left_adrenal_gland (Glandă suprarenală stângă)
+    9 = gallbladder (Vezică biliară)
+    10 = esophagus (Esofag)
+    11 = stomach (Stomac)
+    12 = duodenum (Duoden)
+    13 = left_kidney (Rinichi stâng)
+
+    
 # X. Requirements și intalare
 ### 1. Clonarea repozitoriului și creare mediu virtual
 ```
