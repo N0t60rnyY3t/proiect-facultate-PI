@@ -19,7 +19,7 @@ Prezentare: https://docs.google.com/presentation/d/1UKirvkzieJKmAJ6PfIbslOjzzQ0q
 
 # II. Schema Bloc a Aplicatiei
 
-imagine cu schea bloc
+Imagine cu schea bloc
 ( https://drive.google.com/file/d/1zSybaPR17A575LkhjkkNlNt7odtRvkdN/view?usp=drive_link )
 
 ### 1. Modulul de Formatare si Standardizare - User Input 
@@ -63,4 +63,44 @@ imagine cu schea bloc
     - La final, volumul segmentat este convertit invers, din spațiul izotropic de lucru inapoi in rezolutia si geometria fizica originala a pacientului.    
 
 
+
+# X. Requirements și intalare
+### 1. Clonarea repozitoriului și creare mediu virtual
+```
+git clone [https://github.com/ManolicaMatei/Proiect_Segmentare_Organe.git](https://github.com/ManolicaMatei/Proiect_Segmentare_Organe.git)
+cd Proiect_Segmentare_Organe
+
+python -m venv venv
+
+# Windows:
+venv\Scripts\activate
+# Linux/macOS:
+source venv/bin/activate
+```
+
+### 2. Instalare PyTorch cu suport GPU (CUDA)
+``` pip install torch torchvision torchaudio --index-url [https://download.pytorch.org/whl/cu121](https://download.pytorch.org/whl/cu121) ```
+
+### 3. Instalarea dependențelor proiectului     
+``` pip install -r requirements.txt ```
+
+###. 4. Setarea variabilelor de mediu pentru nnU-Net & trainer personalizat
+```
+# Windows
+$env:nnUNet_raw="path\nnunet_data\nnUNet_raw"
+$env:nnUNet_preprocessed="path\nnunet_data\nnUNet_preprocessed"
+$env:nnUNet_results="path\nnunet_data\nnUNet_results"
+$env:nnUNet_extTrainer="path\Proiect_Segmentare_Organe\custom_trainers"
+
+# Linux/macOS
+export nnUNet_raw="path/nnunet_data/nnUNet_raw"
+export nnUNet_preprocessed="path/nnunet_data/nnUNet_preprocessed"
+export nnUNet_results="path/nnunet_data/nnUNet_results"
+export nnUNet_extTrainer="path/Proiect_Segmentare_Organe/custom_trainers"
+```
+
+### 5. Descarcarea 3D Slicer și vizualizare rezultate
+1. Descarcati programul **3D Slicer** de pe https://slicer.org
+2. Drag & Drop volum CT 3D de intrare (ex: FLARE_pacient1_0000.nii.gz) în aplicație
+3. Drag & Drop masca generată prin inferență (ex: FLARE_pacient1.nii.gz) peste imagine folosind opțiunea **Segmentation** pentru a suprapune masca peste organe
 
