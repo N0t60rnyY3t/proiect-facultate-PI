@@ -69,20 +69,20 @@ Imagine cu schea bloc
 
 
 # IV. Dataset
-**Sursa de date principal (baseline)**: **CHAOS**, utilizat pentru segmentarea binara a ficatului din volumele CT abdominale (regasit in folderul: "Dataset002_CHAOS"). 
-**Setuk de date extins(multi-organ)**: **FLARE22**, utilizat pentru scalarea sistemului la segmentarea simultana a 13 organe abdominale din scanari CT (FLAREs_*). Baza de date provine din MICCAI FLARE 2022 si este pusa la dispozitie pentru cercetare stiintifica, incluzand adnotari de medici radiologi. 
+**Sursa de date principal (baseline)**: **CHAOS**, utilizat pentru segmentarea binara a ficatului din volumele CT abdominale (regasit in folderul: "Dataset002_CHAOS").       
+**Setuk de date extins(multi-organ)**: **FLARE22**, utilizat pentru scalarea sistemului la segmentarea simultana a 13 organe abdominale din scanari CT (FLAREs_*). Baza de date provine din MICCAI FLARE 2022 si este pusa la dispozitie pentru cercetare stiintifica, incluzand adnotari de medici radiologi.       
 
 
 ### Caracteristicile volumelor
-**Dataset002_CHAOS (Baseline):**
-    **Numar total de scanari:**20 volume CT abdominale adnotate, stocate în format NIfTI comprimat (.nii.gz).
-    **Dimensiuni tipice și rezoluție spațială:** Dimensiunea mediană a unui volum este de 110 × 512 × 512 voxeli (110 felii axiale cu rezoluție în plan de 512 × 512), având o spațiere spațială mediană de 1.60 mm × 0.69 mm × 0.69 mm
-    **Împărțirea datelor:** Validare încrucișată pe 5 fold-uri, unde în fold_0 sunt utilizate 16 volume pentru antrenare (80%) și 4 volume pentru validare (20%), alături de un director dedicat cazurilor noi de inferență/testare.
+**Dataset002_CHAOS (Baseline):**      
+    **Numar total de scanari:**20 volume CT abdominale adnotate, stocate în format NIfTI comprimat (.nii.gz).      
+    **Dimensiuni tipice și rezoluție spațială:** Dimensiunea mediană a unui volum este de 110 × 512 × 512 voxeli (110 felii axiale cu rezoluție în plan de 512 × 512), având o spațiere spațială mediană de 1.60 mm × 0.69 mm × 0.69 mm      
+    **Împărțirea datelor:** Validare încrucișată pe 5 fold-uri, unde în fold_0 sunt utilizate 16 volume pentru antrenare (80%) și 4 volume pentru validare (20%), alături de un director dedicat cazurilor noi de inferență/testare.      
 
-**FLARE22(Extins Multi-Organ):**
-    **Număr total de scanări:** 50 volume CT abdominale adnotate în setul de dezvoltare (.nii.gz), plus scanări dedicate evaluării/testării (FLARETs).
-    **Dimensiuni tipice și rezoluție spațială:** Volume CT 3D cu rezoluție în plan de 512 × 512 și număr variabil de felii axiale (~100–200), cu spațiere anizotropă resamplată automat de pipeline-ul nnU-Net la spațierea mediană a setului.
-    **Împărțirea datelor:**Validare încrucișată pe 5 fold-uri (40 volume pentru antrenare și 10 volume pentru validare per fold, raport 80% / 20%) și set separat de testare.
+**FLARE22(Extins Multi-Organ):**      
+    **Număr total de scanări:** 50 volume CT abdominale adnotate în setul de dezvoltare (.nii.gz), plus scanări dedicate evaluării/testării (FLARETs).      
+    **Dimensiuni tipice și rezoluție spațială:** Volume CT 3D cu rezoluție în plan de 512 × 512 și număr variabil de felii axiale (~100–200), cu spațiere anizotropă resamplată automat de pipeline-ul nnU-Net la spațierea mediană a setului.      
+    **Împărțirea datelor:**Validare încrucișată pe 5 fold-uri (40 volume pentru antrenare și 10 volume pentru validare per fold, raport 80% / 20%) și set separat de testare.      
 
 
 ### Clasele de segmentare
